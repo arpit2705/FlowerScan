@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7F0"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🌿"
+                android:textSize="28sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FlowerScan"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#28583F"
+                android:layout_marginStart="8dp"/>
+
+        </LinearLayout>
+
+        <!-- Welcome -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Discover the beauty of nature"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#28583F"
+            android:layout_marginTop="30dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Discover any flower with AI. Explore its name, species and fascinating details."
+            android:textSize="15sp"
+            android:textColor="#778477"
+            android:lineSpacingExtra="4dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Flower Image -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="320dp"
+            android:background="#E5EDDF"
+            android:padding="10dp">
+
+            <ImageView
+                android:id="@+id/flowerImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:background="#DCE8D5"
+                android:contentDescription="Selected flower image"/>
+
+            <!-- Placeholder -->
+            <LinearLayout
+                android:id="@+id/flowerPlaceholder"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="#E5EDDF">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🌷"
+                    android:textSize="76sp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Meet your flower"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#28583F"
+                    android:layout_marginTop="12dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Choose a photo to discover its identity"
+                    android:textSize="13sp"
+                    android:textColor="#788678"
+                    android:gravity="center"
+                    android:paddingHorizontal="18dp"
+                    android:layout_marginTop="8dp"/>
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <!-- Select Image Button -->
+        <Button
+            android:id="@+id/selectImageButton"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Identify a Flower"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#356B47"
+            android:layout_marginTop="22dp"/>
+
+        <!-- NEW: History Button -->
+        <Button
+            android:id="@+id/historyButton"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="View Identification History"
+            android:textSize="15sp"
+            android:textColor="#356B47"
+            android:textAllCaps="false"
+            android:backgroundTint="#DDE9D9"
+            android:layout_marginTop="12dp"/>
+
+        <!-- Identification Results Card -->
+        <LinearLayout
+            android:id="@+id/resultCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="20dp"
+            android:layout_marginTop="22dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🌸 FLOWER IDENTIFIED"
+                android:textColor="#56805E"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:gravity="center"
+                android:layout_marginBottom="18dp"/>
+
+            <TextView
+                android:id="@+id/flowerName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Flower name"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:textColor="#28583F"
+                android:gravity="center"/>
+
+            <TextView
+                android:id="@+id/scientificName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Scientific name"
+                android:textSize="15sp"
+                android:textColor="#738073"
+                android:gravity="center"
+                android:textStyle="italic"
+                android:layout_marginTop="6dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Identification confidence"
+                android:textSize="14sp"
+                android:textColor="#526653"
+                android:layout_marginTop="24dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp">
+
+                <ProgressBar
+                    android:id="@+id/confidenceBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="10dp"
+                    android:layout_weight="1"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressTint="#4C805A"
+                    android:progressBackgroundTint="#E5EDDF"/>
+
+                <TextView
+                    android:id="@+id/confidenceText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0%"
+                    android:textColor="#28583F"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:layout_marginStart="12dp"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/confidenceWarning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Identification confidence is low. The result may not be accurate."
+                android:textColor="#9B7540"
+                android:textSize="13sp"
+                android:background="#FFF5E3"
+                android:padding="12dp"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E8EDE5"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="18dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="FAMILY"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#8A9688"/>
+
+            <TextView
+                android:id="@+id/familyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rosaceae"
+                android:textSize="16sp"
+                android:textColor="#28583F"
+                android:layout_marginTop="5dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="COMMON NAMES"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#8A9688"
+                android:layout_marginTop="20dp"/>
+
+            <TextView
+                android:id="@+id/commonNamesText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rose"
+                android:textSize="15sp"
+                android:textColor="#28583F"
+                android:layout_marginTop="5dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Identified using PlantNet 🌿"
+                android:textSize="12sp"
+                android:textColor="#95A095"
+                android:gravity="center"
+                android:layout_marginTop="24dp"/>
+
+        </LinearLayout>
+
+        <!-- Flower Information Card -->
+        <LinearLayout
+            android:id="@+id/flowerInfoCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#E9F0E5"
+            android:padding="20dp"
+            android:layout_marginTop="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🌿 ABOUT THIS FLOWER"
+                android:textColor="#356B47"
+                android:textSize="13sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/flowerInfoTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="About the flower"
+                android:textColor="#28583F"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginTop="14dp"/>
+
+            <TextView
+                android:id="@+id/flowerInfoDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Flower information will appear here."
+                android:textColor="#566B58"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp"
+                android:layout_marginTop="8dp"/>
+
+            <TextView
+                android:id="@+id/flowerInfoLink"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Read more on Wikipedia ↗"
+                android:textColor="#356B47"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+
+        </LinearLayout>
+
+        <!-- Footer -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AI-powered flower discovery • Made for nature lovers"
+            android:textSize="12sp"
+            android:textColor="#95A095"
+            android:gravity="center"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
